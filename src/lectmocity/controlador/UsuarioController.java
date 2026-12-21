@@ -14,6 +14,8 @@ public class UsuarioController {
     }
 
     public void agregarUsuario(Usuario usuario) {
+        if (usuario == null) throw new IllegalArgumentException("El usuario no puede ser null.");
+        if (buscarUsuarioPorId(usuario.getId()) != null) throw new IllegalArgumentException("Ya existe un usuario con ese ID.");
         usuarios.add(usuario);
         System.out.println("Usuario registrado: " + usuario.getNombre());
     }

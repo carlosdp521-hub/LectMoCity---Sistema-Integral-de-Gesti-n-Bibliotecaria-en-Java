@@ -1,10 +1,13 @@
 package lectmocity;
 
-import lectmocity.vista.VentanaPrincipal;
+import lectmocity.vista.VentanaPrincipal2;
+import javax.swing.SwingUtilities;
 
 public class Main {
     public static void main(String[] args) {
-        VentanaPrincipal ventana = new VentanaPrincipal();
-        ventana.iniciar();
+        SwingUtilities.invokeLater(() -> {
+            VentanaPrincipal2 ventana = new VentanaPrincipal2();
+            ventana.iniciar();
+        });
     }
 }

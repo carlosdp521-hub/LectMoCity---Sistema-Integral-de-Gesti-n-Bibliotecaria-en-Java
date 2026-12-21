@@ -1,50 +1,42 @@
 package lectmocity.modelo;
 
-public class Libro {
+import java.util.Objects;
 
-    private int id;
-    private String titulo;
-    private String autor;
+public class Libro {
+    private final int id;
+    private final String titulo;
+    private final String autor;
     private EstadoLibro estado;
 
     public Libro(int id, String titulo, String autor) {
+        if (id <= 0) {
+            throw new IllegalArgumentException("El ID debe ser mayor que cero.");
+        }
+        this.titulo = validarTexto(titulo, "El título");
+        this.autor = validarTexto(autor, "El autor");
         this.id = id;
-        this.titulo = titulo;
-        this.autor = autor;
         this.estado = new EstadoDisponible();
     }
 
-    public int getId() {
-        return id;
+    private static String validarTexto(String valor, String campo) {
+        if (valor == null || valor.trim().isEmpty()) {
+            throw new IllegalArgumentException(campo + " es obligatorio.");
+        }
+        return valor.trim();
     }
 
-    public String getTitulo() {
-        return titulo;
-    }
-
-    public String getAutor() {
-        return autor;
-    }
-
-    public EstadoLibro getEstado() {
-        return estado;
-    }
+    public int getId() { return id; }
+    public String getTitulo() { return titulo; }
+    public String getAutor() { return autor; }
+    public EstadoLibro getEstado() { return estado; }
 
     public void setEstado(EstadoLibro estado) {
-        this.estado = estado;
+        this.estado = Objects.requireNonNull(estado, "El estado no puede ser null.");
     }
 
-    public void prestar() {
-        estado.prestar(this);
-    }
-
-    public void devolver() {
-        estado.devolver(this);
-    }
-
-    public void reservar() {
-        estado.reservar(this);
-    }
+    public boolean prestar() { return estado.prestar(this); }
+    public boolean devolver() { return estado.devolver(this); }
+    public boolean reservar() { return estado.reservar(this); }
 
     @Override
     public String toString() {

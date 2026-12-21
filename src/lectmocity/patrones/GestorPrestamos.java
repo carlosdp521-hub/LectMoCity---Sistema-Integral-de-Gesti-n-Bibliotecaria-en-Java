@@ -1,17 +1,12 @@
 package lectmocity.patrones;
 
-public class GestorPrestamos {
+public final class GestorPrestamos {
+    private static final GestorPrestamos INSTANCIA = new GestorPrestamos();
 
-    private static GestorPrestamos instancia;
-
-    private GestorPrestamos() {
-    }
+    private GestorPrestamos() { }
 
     public static GestorPrestamos getInstancia() {
-        if (instancia == null) {
-            instancia = new GestorPrestamos();
-        }
-        return instancia;
+        return INSTANCIA;
     }
 
     public void registrarOperacion(String mensaje) {
