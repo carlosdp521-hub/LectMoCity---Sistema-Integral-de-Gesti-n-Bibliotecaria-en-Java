@@ -50,7 +50,10 @@ public class PrestamoController {
             return;
         }
 
-        libro.devolver();
+        if (!libro.devolver()) {
+            System.out.println("No se pudo devolver: el libro no figura como prestado.");
+            return;
+        }
         inventario.notificar("El libro '" + libro.getTitulo() + "' fue devuelto.");
     }
 
