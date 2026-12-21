@@ -32,7 +32,10 @@ public class PrestamoController {
             estrategia = new CalculoFechaEstudiante();
         }
 
-        libro.prestar();
+        if (!libro.prestar()) {
+            System.out.println("No se pudo registrar el préstamo: el libro no está disponible para préstamo.");
+            return;
+        }
 
         Prestamo prestamo = new Prestamo(libro, usuario, estrategia.calcularFecha());
         prestamos.add(prestamo);
