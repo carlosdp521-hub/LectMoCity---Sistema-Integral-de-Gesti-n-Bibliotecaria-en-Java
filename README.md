@@ -6,19 +6,25 @@ Proyecto académico en Java que demuestra POO, MVC y patrones de diseño mediant
 - JDK 17 o superior.
 - Visual Studio Code con Extension Pack for Java o Eclipse.
 
-## Ejecutar
-1. Abre la carpeta del proyecto en tu IDE.
-2. Ejecuta `lectmocity.Main` para iniciar la interfaz Swing.
-3. `lectmocity.Main2` conserva una interfaz alternativa de demostración.
+## Ejecutar con Maven
 
-Compilación desde la raíz (Linux/macOS):
+1. Instala JDK 17 o superior y Apache Maven.
+2. Abre la raíz del repositorio en una terminal.
+3. Ejecuta las pruebas y compila:
 
 ```bash
-javac -encoding UTF-8 -d out $(find src -name "*.java")
-java -cp out lectmocity.Main
+mvn clean test package
 ```
 
-En Windows, puedes compilar desde el IDE o generar un archivo de fuentes y usar `javac -d out @sources.txt`.
+4. Inicia la interfaz Swing:
+
+```bash
+mvn exec:java
+```
+
+También puedes abrir el proyecto en VS Code o Eclipse y ejecutar `lectmocity.Main`. `lectmocity.Main2` conserva una interfaz alternativa de demostración.
+
+La compilación manual con `javac` también está disponible si no deseas utilizar Maven.
 
 ## Alcance y limitaciones
 - Libros, usuarios y préstamos se almacenan en memoria y se pierden al cerrar la aplicación.
@@ -30,3 +36,8 @@ Consulta [README_LectMoCity.md](README_LectMoCity.md) para la descripción de fu
 
 ## Estado
 Proyecto académico en mantenimiento. Antes de considerarlo productivo, se requiere persistencia real, autenticación, pruebas automatizadas y validación integral.
+
+
+## Pruebas automatizadas
+
+`LibroTest` comprueba los estados disponible, prestado y reservado, además de las transiciones válidas y las validaciones del modelo. GitHub Actions ejecuta `mvn clean package` con JDK 17 en cada pull request.
