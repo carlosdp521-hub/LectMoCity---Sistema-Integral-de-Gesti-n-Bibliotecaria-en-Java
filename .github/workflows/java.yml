@@ -23,4 +23,14 @@ jobs:
           java-version: '17'
           cache: maven
       - name: Run tests and package
-        run: mvn -B -ntp clean package
+        run: |
+          for attempt in 1 2 3; do
+            if mvn -B -ntp clean package; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "Maven repository request failed; retrying in 15 seconds..."
+              sleep 15
+            fi
+          done
+          exit 1
