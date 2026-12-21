@@ -1,21 +1,20 @@
 package lectmocity.modelo;
 
 public class EstadoPrestado implements EstadoLibro {
-
     @Override
-    public void prestar(Libro libro) {
-        System.out.println("No se puede prestar. El libro ya está prestado.");
+    public boolean prestar(Libro libro) {
+        return false;
     }
 
     @Override
-    public void devolver(Libro libro) {
+    public boolean devolver(Libro libro) {
         libro.setEstado(new EstadoDisponible());
-        System.out.println("El libro fue devuelto correctamente.");
+        return true;
     }
 
     @Override
-    public void reservar(Libro libro) {
-        System.out.println("No se puede reservar. El libro está prestado.");
+    public boolean reservar(Libro libro) {
+        return false;
     }
 
     @Override
