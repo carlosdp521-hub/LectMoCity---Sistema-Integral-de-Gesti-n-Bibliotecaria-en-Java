@@ -17,6 +17,8 @@ public class LibroController {
     }
 
     public void agregarLibro(Libro libro) {
+        if (libro == null) throw new IllegalArgumentException("El libro no puede ser null.");
+        if (buscarLibroPorId(libro.getId()) != null) throw new IllegalArgumentException("Ya existe un libro con ese ID.");
         libros.add(libro);
         inventario.notificar("Se agregó el libro: " + libro.getTitulo());
     }
