@@ -30,12 +30,12 @@ La compilación manual con `javac` también está disponible si no deseas utiliz
 - Libros, usuarios y préstamos se almacenan en memoria y se pierden al cerrar la aplicación.
 - `ConexionBD` es una fachada demostrativa: **no establece una conexión JDBC**.
 - El rol del patrón Proxy es una simulación académica, no autenticación real ni un control de seguridad de producción.
-- Esta rama agrega validaciones de dominio, rechazo de IDs duplicados y transiciones de estado verificables para préstamos y devoluciones.
+- La versión actual agrega validaciones de dominio, rechazo de IDs duplicados y transiciones de estado verificables para préstamos y devoluciones.
 
 Consulta [README_LectMoCity.md](README_LectMoCity.md) para la descripción de funcionalidades y patrones.
 
 ## Estado
-Proyecto académico en mantenimiento. Antes de considerarlo productivo, se requiere persistencia real, autenticación, pruebas automatizadas y validación integral.
+Proyecto académico en mantenimiento. Las pruebas unitarias y la compilación Maven se ejecutan en GitHub Actions. Antes de considerarlo productivo, se requiere persistencia real, autenticación y validación integral.
 
 
 ## Pruebas automatizadas
